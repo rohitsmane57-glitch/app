@@ -7,36 +7,56 @@ const AIChatbot = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Initialize Chatbase
-    (function() {
+    // Initialize Chatbase with proper configuration
+    const initChatbase = () => {
       if (!window.chatbase || window.chatbase('getState') !== 'initialized') {
-        window.chatbase = (...args) => {
-          if (!window.chatbase.q) { window.chatbase.q = [] }
-          window.chatbase.q.push(args)
+        window.chatbase = function(...args) {
+          if (!window.chatbase.q) { 
+            window.chatbase.q = [] 
+          }
+          window.chatbase.q.push(args);
         };
         window.chatbase = new Proxy(window.chatbase, {
           get(target, prop) {
-            if (prop === 'q') { return target.q }
-            return (...args) => target(prop, ...args)
+            if (prop === 'q') { 
+              return target.q 
+            }
+            return (...args) => target(prop, ...args);
           }
         });
       }
-      const onLoad = function() {
+      
+      const loadScript = () => {
+        // Remove existing script if any
+        const existingScript = document.getElementById('Hvb0gl8-PjtpkMaZngrxA');
+        if (existingScript) {
+          existingScript.remove();
+        }
+        
         const script = document.createElement('script');
         script.src = 'https://www.chatbase.co/embed.min.js';
         script.id = 'Hvb0gl8-PjtpkMaZngrxA';
+        script.setAttribute('chatbotId', 'Hvb0gl8-PjtpkMaZngrxA');
         script.setAttribute('domain', 'www.chatbase.co');
+        script.defer = true;
         document.body.appendChild(script);
       };
+      
       if (document.readyState === 'complete') {
-        onLoad();
+        loadScript();
       } else {
-        window.addEventListener('load', onLoad);
+        window.addEventListener('load', loadScript);
       }
-    })();
+    };
+    
+    initChatbase();
 
     return () => {
-      // Cleanup if needed
+      // Cleanup
+      const script = document.getElementById('Hvb0gl8-PjtpkMaZngrxA');
+      if (script) {
+        script.remove();
+      }
     };
   }, []);
 
