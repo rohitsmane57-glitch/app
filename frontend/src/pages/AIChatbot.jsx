@@ -111,12 +111,26 @@ const AIChatbot = () => {
           </Card>
         </div>
 
-        {/* Chatbase will inject its chat widget here */}
-        <Card className="border-0 shadow-lg p-6 min-h-[600px] bg-white">
-          <div className="text-center text-gray-500 py-12">
-            <MessageCircle className="w-16 h-16 mx-auto mb-4 text-gray-300" />
-            <p>The chatbot will appear here. Start a conversation!</p>
-            <p className="text-sm mt-2">Powered by Chatbase AI</p>
+        {/* Chatbase Container */}
+        <Card className="border-0 shadow-xl overflow-hidden bg-white">
+          <div className="min-h-[700px] relative">
+            {/* Chatbase will inject here */}
+            <div id="chatbase-container" className="w-full h-full min-h-[700px]">
+              {/* Loading state */}
+              <div className="flex flex-col items-center justify-center h-full py-20 text-gray-500">
+                <div className="relative mb-6">
+                  <MessageCircle className="w-20 h-20 text-purple-400 animate-pulse" />
+                  <div className="absolute inset-0 bg-purple-400/20 rounded-full blur-xl animate-pulse"></div>
+                </div>
+                <p className="text-lg font-semibold mb-2">Loading CareBot...</p>
+                <p className="text-sm">Your AI health assistant is starting up</p>
+                <div className="flex space-x-2 mt-4">
+                  <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce"></div>
+                  <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                  <div className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></div>
+                </div>
+              </div>
+            </div>
           </div>
         </Card>
 
