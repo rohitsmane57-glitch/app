@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Building2, AlertTriangle, Syringe, MessageCircle, User, Send } from 'lucide-react';
+import { Building2, AlertTriangle, Syringe, MessageCircle, User, Send, Heart, TrendingUp, Shield, Info } from 'lucide-react';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 
@@ -23,28 +23,32 @@ const Dashboard = () => {
       description: 'Discover health programs',
       icon: Building2,
       bgColor: 'from-blue-500 to-blue-600',
-      link: '/schemes'
+      link: '/schemes',
+      stat: '5+ Schemes'
     },
     {
       title: 'Disease Alert',
       description: 'Stay informed & safe',
       icon: AlertTriangle,
       bgColor: 'from-orange-500 to-red-500',
-      link: '/alerts'
+      link: '/alerts',
+      stat: '5 Active Alerts'
     },
     {
       title: 'Vaccine Registration',
       description: 'Book your vaccination',
       icon: Syringe,
       bgColor: 'from-green-500 to-emerald-600',
-      link: '/vaccine'
+      link: '/vaccine',
+      stat: 'AI Assisted'
     },
     {
       title: 'AI Chatbot',
       description: 'Ask health questions',
       icon: MessageCircle,
       bgColor: 'from-purple-500 to-pink-500',
-      link: '/chatbot'
+      link: '/chatbot',
+      stat: '24/7 Available'
     }
   ];
 
