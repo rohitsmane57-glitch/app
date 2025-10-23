@@ -54,17 +54,48 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-teal-50">
-      {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-teal-500 text-white px-6 py-8 rounded-b-3xl shadow-lg">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-2xl font-bold mb-1">Hello, {user.name}!</h1>
-              <p className="text-blue-100">Stay Healthy Today</p>
+      {/* Header with animated gradient */}
+      <div className="bg-gradient-to-r from-blue-600 via-blue-500 to-teal-500 text-white px-6 py-10 rounded-b-[3rem] shadow-2xl relative overflow-hidden">
+        {/* Animated background elements */}
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-0 left-0 w-72 h-72 bg-teal-300 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        </div>
+        
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="flex justify-between items-start">
+            <div className="flex-1">
+              <div className="flex items-center space-x-3 mb-3">
+                <div className="relative">
+                  <Heart className="w-8 h-8 fill-white animate-pulse" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white"></div>
+                </div>
+                <div>
+                  <h1 className="text-3xl font-bold">Hello, {user.name}!</h1>
+                  <p className="text-blue-100 flex items-center mt-1">
+                    <Shield className="w-4 h-4 mr-1" />
+                    Stay Healthy Today
+                  </p>
+                </div>
+              </div>
+              
+              {/* Health Tip Banner */}
+              <div className="mt-4 bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/20">
+                <div className="flex items-start space-x-3">
+                  <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Info className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold mb-1">Health Tip of the Day</p>
+                    <p className="text-sm text-blue-100">Drink 8 glasses of water daily and maintain a balanced diet for optimal health.</p>
+                  </div>
+                </div>
+              </div>
             </div>
+            
             <Link to="/profile">
-              <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors cursor-pointer">
-                <User className="w-6 h-6" />
+              <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center hover:bg-white/30 transition-all duration-300 cursor-pointer hover:scale-110 backdrop-blur-sm">
+                <User className="w-7 h-7" />
               </div>
             </Link>
           </div>
@@ -74,24 +105,40 @@ const Dashboard = () => {
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-6 py-8">
         {/* Feature Grid */}
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center">
+            <TrendingUp className="w-6 h-6 mr-2 text-blue-600" />
+            Your Health Dashboard
+          </h2>
+        </div>
+        
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           {features.map((feature, index) => {
             const Icon = feature.icon;
             return (
               <Card
                 key={index}
-                className="group cursor-pointer overflow-hidden border-0 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+                className="group cursor-pointer overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2"
                 onClick={() => navigate(feature.link)}
               >
-                <div className={`bg-gradient-to-br ${feature.bgColor} p-6 text-white`}>
-                  <div className="flex items-start justify-between">
+                <div className={`bg-gradient-to-br ${feature.bgColor} p-8 text-white relative`}>
+                  {/* Decorative elements */}
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16"></div>
+                  <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full -ml-12 -mb-12"></div>
+                  
+                  <div className="flex items-start justify-between relative z-10">
                     <div className="flex-1">
-                      <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
-                      <p className="text-white/90">{feature.description}</p>
+                      <h3 className="text-2xl font-bold mb-2">{feature.title}</h3>
+                      <p className="text-white/90 mb-3">{feature.description}</p>
+                      <div className="flex items-center space-x-2">
+                        <div className="px-3 py-1 bg-white/20 rounded-full text-xs font-semibold backdrop-blur-sm">
+                          {feature.stat}
+                        </div>
+                      </div>
                     </div>
                     <div className="ml-4">
-                      <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                        <Icon className="w-8 h-8" />
+                      <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 backdrop-blur-sm">
+                        <Icon className="w-9 h-9" />
                       </div>
                     </div>
                   </div>
@@ -101,24 +148,58 @@ const Dashboard = () => {
           })}
         </div>
 
-        {/* Quick Stats */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
-          <h3 className="text-lg font-bold text-gray-900 mb-4">Quick Stats</h3>
-          <div className="grid grid-cols-3 gap-4">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-blue-600">5+</div>
-              <div className="text-sm text-gray-600">Active Schemes</div>
+        {/* Quick Stats with better design */}
+        <div className="bg-gradient-to-br from-white to-blue-50 rounded-3xl shadow-xl p-8 mb-8 border border-blue-100">
+          <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center">
+            <TrendingUp className="w-5 h-5 mr-2 text-blue-600" />
+            Quick Stats & Insights
+          </h3>
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-3">
+                <Building2 className="w-8 h-8 text-blue-600" />
+                <div className="text-3xl font-bold text-blue-600">5+</div>
+              </div>
+              <div className="text-sm font-semibold text-gray-900">Active Schemes</div>
+              <div className="text-xs text-gray-600 mt-1">Available for you</div>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-orange-600">5</div>
-              <div className="text-sm text-gray-600">Active Alerts</div>
+            
+            <div className="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-3">
+                <AlertTriangle className="w-8 h-8 text-orange-600" />
+                <div className="text-3xl font-bold text-orange-600">5</div>
+              </div>
+              <div className="text-sm font-semibold text-gray-900">Active Alerts</div>
+              <div className="text-xs text-gray-600 mt-1">In your region</div>
             </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-green-600">24/7</div>
-              <div className="text-sm text-gray-600">AI Support</div>
+            
+            <div className="bg-white rounded-2xl p-6 shadow-md hover:shadow-lg transition-shadow">
+              <div className="flex items-center justify-between mb-3">
+                <MessageCircle className="w-8 h-8 text-green-600" />
+                <div className="text-3xl font-bold text-green-600">24/7</div>
+              </div>
+              <div className="text-sm font-semibold text-gray-900">AI Support</div>
+              <div className="text-xs text-gray-600 mt-1">Always available</div>
             </div>
           </div>
         </div>
+
+        {/* About Section */}
+        <Card className="bg-gradient-to-r from-purple-500 to-pink-500 border-0 shadow-xl mb-8 overflow-hidden">
+          <div className="p-6 text-white relative">
+            <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -mr-20 -mt-20"></div>
+            <div className="relative z-10">
+              <h3 className="text-xl font-bold mb-2">Learn More About CareVision</h3>
+              <p className="text-white/90 mb-4">Discover our mission, team, and how we're making healthcare accessible.</p>
+              <Button 
+                onClick={() => navigate('/about')}
+                className="bg-white text-purple-600 hover:bg-purple-50 font-semibold rounded-xl"
+              >
+                About Us
+              </Button>
+            </div>
+          </div>
+        </Card>
 
         {/* Bottom Navigation */}
         <div className="bg-white rounded-2xl shadow-lg p-4">
