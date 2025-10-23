@@ -7,55 +7,47 @@ const AIChatbot = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Initialize Chatbase with proper configuration
-    const initChatbase = () => {
-      if (!window.chatbase || window.chatbase('getState') !== 'initialized') {
-        window.chatbase = function(...args) {
-          if (!window.chatbase.q) { 
-            window.chatbase.q = [] 
-          }
-          window.chatbase.q.push(args);
-        };
-        window.chatbase = new Proxy(window.chatbase, {
-          get(target, prop) {
-            if (prop === 'q') { 
-              return target.q 
+    // Add the exact Chatbase script
+    const scriptContent = `
+      (function(){
+        if(!window.chatbase||window.chatbase("getState")!=="initialized"){
+          window.chatbase=function(){
+            if(!window.chatbase.q){window.chatbase.q=[]}
+            window.chatbase.q.push(arguments)
+          };
+          window.chatbase=new Proxy(window.chatbase,{
+            get(target,prop){
+              if(prop==="q"){return target.q}
+              return function(){return target(prop,...arguments)}
             }
-            return (...args) => target(prop, ...args);
-          }
-        });
-      }
-      
-      const loadScript = () => {
-        // Remove existing script if any
-        const existingScript = document.getElementById('Hvb0gl8-PjtpkMaZngrxA');
-        if (existingScript) {
-          existingScript.remove();
+          })
         }
-        
-        const script = document.createElement('script');
-        script.src = 'https://www.chatbase.co/embed.min.js';
-        script.id = 'Hvb0gl8-PjtpkMaZngrxA';
-        script.setAttribute('chatbotId', 'Hvb0gl8-PjtpkMaZngrxA');
-        script.setAttribute('domain', 'www.chatbase.co');
-        script.defer = true;
-        document.body.appendChild(script);
-      };
-      
-      if (document.readyState === 'complete') {
-        loadScript();
-      } else {
-        window.addEventListener('load', loadScript);
-      }
-    };
-    
-    initChatbase();
+        const onLoad=function(){
+          const script=document.createElement("script");
+          script.src="https://www.chatbase.co/embed.min.js";
+          script.id="Hvb0gl8-PjtpkMaZngrxA";
+          script.domain="www.chatbase.co";
+          document.body.appendChild(script)
+        };
+        if(document.readyState==="complete"){
+          onLoad()
+        }else{
+          window.addEventListener("load",onLoad)
+        }
+      })();
+    `;
+
+    // Create and append script tag
+    const scriptTag = document.createElement('script');
+    scriptTag.type = 'text/javascript';
+    scriptTag.text = scriptContent;
+    document.head.appendChild(scriptTag);
 
     return () => {
       // Cleanup
-      const script = document.getElementById('Hvb0gl8-PjtpkMaZngrxA');
-      if (script) {
-        script.remove();
+      const embedScript = document.getElementById('Hvb0gl8-PjtpkMaZngrxA');
+      if (embedScript) {
+        embedScript.remove();
       }
     };
   }, []);
