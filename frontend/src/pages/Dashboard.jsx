@@ -72,10 +72,10 @@ const Dashboard = () => {
                 </div>
                 <div>
                   <h1 className="text-3xl font-bold">Hello, {user.name}!</h1>
-                  <p className="text-blue-100 flex items-center mt-1">
+                  <div className="text-blue-100 flex items-center mt-1">
                     <Shield className="w-4 h-4 mr-1" />
-                    Stay Healthy Today
-                  </p>
+                    <span>Stay Healthy Today</span>
+                  </div>
                 </div>
               </div>
               
